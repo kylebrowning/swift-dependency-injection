@@ -76,18 +76,18 @@ extension LandmarkService {
                 // Simulate network delay
                 try await Task.sleep(for: .milliseconds(500))
 
-                let landmarks = LandmarkApiModel.mockApiResponse.compactMap(\.domainModel)
+                let landmarks = Landmark.sampleData
                 await store.setLandmarks(landmarks)
             },
             fetchLandmark: { id in
                 try await Task.sleep(for: .milliseconds(200))
-                return LandmarkApiModel.mockApiResponse
+                return Landmark.sampleData
                     .first { $0.id == id }?
                     .domainModel
             },
             fetchLandmarksByCategory: { category in
                 try await Task.sleep(for: .milliseconds(300))
-                return LandmarkApiModel.mockApiResponse
+                return Landmark.sampleData
                     .compactMap(\.domainModel)
                     .filter { $0.category == category }
             }
@@ -101,7 +101,7 @@ extension LandmarkService {
     /// Immediately loaded with sample data - perfect for previews.
     static var preview: LandmarkService {
         let store = LandmarkStore()
-        let landmarks = LandmarkApiModel.mockApiResponse.compactMap(\.domainModel)
+        let landmarks = Landmark.sampleData
 
         // Pre-populate the store
         Task { @MainActor in

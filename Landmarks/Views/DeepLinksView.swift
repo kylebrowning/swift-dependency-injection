@@ -122,46 +122,6 @@ struct DeepLinksView: View {
                 }
             }
 
-            Section("Stack Manipulation") {
-                Button {
-                    navigator.pop()
-                } label: {
-                    VStack(alignment: .leading) {
-                        Label("Pop Single Screen", systemImage: "arrow.left")
-                        Text("Removes the top screen from the current stack")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Button {
-                    navigator.popToRoot()
-                } label: {
-                    VStack(alignment: .leading) {
-                        Label("Pop to Root", systemImage: "arrow.uturn.left")
-                        Text("Clears the entire navigation stack")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Button {
-                    // Replace the landmarks stack with a different path
-                    navigator.selectedTab = .landmarks
-                    navigator.replaceStack(with: [
-                        .landmarks(.category(.lakes)),
-                        .landmarks(.detail(Landmark.sampleData.first { $0.category == .lakes }!))
-                    ])
-                } label: {
-                    VStack(alignment: .leading) {
-                        Label("Replace Stack", systemImage: "arrow.triangle.2.circlepath")
-                        Text("Swap entire stack (useful for login flows)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-
             Section("Alert Before Navigation") {
                 Button {
                     navigator.navigate(to: .landmarks(.edit(Landmark.sampleData[0])))
