@@ -29,7 +29,8 @@ extension LandmarkApiModel {
     /// Returns nil if required fields are missing or invalid.
     var domainModel: Landmark? {
         // Validate required fields
-        guard let name = name?.trimmingCharacters(in: .whitespaces),
+        guard let id = UUID(uuidString: id),
+              let name = name?.trimmingCharacters(in: .whitespaces),
               !name.isEmpty,
               let location = location,
               let description = description,
@@ -40,7 +41,7 @@ extension LandmarkApiModel {
         }
 
         return Landmark(
-            id: UUID(uuidString: id) ?? UUID(),
+            id: id,
             name: name,
             location: location,
             description: description,

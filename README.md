@@ -29,7 +29,7 @@ This project is part of a [10-part series](https://kylebrowning.com/series/landm
 | 7 | [Deploy to AWS](https://kylebrowning.com/posts/deploying-vapor-to-aws) | [Code](https://github.com/kylebrowning/vapor-landmarks-deploy) |
 | 8 | [Server Integration Testing](https://kylebrowning.com/posts/vapor-integration-testing) | [Code](https://github.com/kylebrowning/vapor-integration-testing) |
 | 9 | [iOS App Testing](https://kylebrowning.com/posts/testing-landmarks-app) | [Code](https://github.com/kylebrowning/testing-landmarks-app) |
-| 10 | [Maestro UI Testing](https://kylebrowning.com/posts/maestro-ui-testing) | [Code](https://github.com/kylebrowning/maestro-ui-testing) |
+| 10 | [Maestro UI Testing](https://kylebrowning.com/posts/maestro-ui-testing) | In the post |
 
 ## License
 

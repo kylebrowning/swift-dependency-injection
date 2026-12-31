@@ -82,13 +82,11 @@ extension LandmarkService {
             fetchLandmark: { id in
                 try await Task.sleep(for: .milliseconds(200))
                 return Landmark.sampleData
-                    .first { $0.id == id }?
-                    .domainModel
+                    .first { $0.id.uuidString == id }
             },
             fetchLandmarksByCategory: { category in
                 try await Task.sleep(for: .milliseconds(300))
                 return Landmark.sampleData
-                    .compactMap(\.domainModel)
                     .filter { $0.category == category }
             }
         )
